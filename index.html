@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<title>BiRAGAS · The Fusion Engine · Engine → Moat · 3D Blueprint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..800;1,9..144,400..700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070C1A;--grid:rgba(110,170,255,.07);--ink:#E4ECFF;--mut:#8FA3CC;--cyan:#6EC1FF;--red:#E63946;--gold:#D4A017}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:"DM Mono",ui-monospace,monospace;overflow:hidden}
+#bp{position:fixed;inset:0;z-index:0;background:
+  linear-gradient(var(--grid) 1px,transparent 1px) 0 0/46px 46px,
+  linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/46px 46px,
+  radial-gradient(circle at 50% 30%,#0E1C3C,#070C1A 72%);}
+#gl{position:fixed;inset:0;z-index:1;pointer-events:none}
+.app{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;pointer-events:none}
+.hdr{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:14px 28px}
+.brand{font-family:"Fraunces";font-style:italic;font-weight:700;font-size:24px}.brand .dot{color:var(--red)}
+.hdr .sub{font-size:11px;letter-spacing:0.3em;text-transform:uppercase;color:var(--mut)}
+.map{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:6px;padding:6px 18px 4px;flex-wrap:wrap}
+.map .nd{display:flex;flex-direction:column;align-items:center;gap:3px;opacity:.5;transition:all .4s}
+.map .nd.on{opacity:1}
+.map .chip{font-size:10px;letter-spacing:0.12em;text-transform:uppercase;border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:5px 11px;white-space:nowrap;color:var(--ink);background:rgba(7,12,26,.6)}
+.map .nd.on .chip{border-color:var(--c);color:#08101f;background:var(--c);box-shadow:0 0 16px var(--c)}
+.map .lab{font-size:8.5px;letter-spacing:0.1em;color:var(--mut);text-transform:uppercase}
+.map .sep{color:var(--mut);opacity:.5;font-size:13px}
+.stage{flex:1;position:relative;overflow:hidden}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 30px 26px;opacity:0;visibility:hidden;transition:opacity .6s}
+.scene.active{opacity:1;visibility:visible}
+.ph-eyebrow{font-size:13px;letter-spacing:0.32em;text-transform:uppercase;margin-bottom:4px;color:var(--c)}
+.ph-title{font-family:"Fraunces";font-style:italic;font-weight:600;font-size:clamp(24px,3.4vw,46px);margin-bottom:6px}
+.ph-sum{font-family:"Fraunces";font-style:italic;font-size:clamp(14px,1.6vw,21px);color:var(--mut);max-width:1050px;text-align:center;margin-bottom:14px;line-height:1.3}
+.cards{display:flex;gap:18px;justify-content:center;align-items:flex-start;flex-wrap:wrap;max-width:1640px}
+.card{width:280px;display:flex;flex-direction:column}
+.symrow{display:flex;align-items:center;gap:8px;width:100%}
+.gsvg-wrap{flex:0 0 86px}
+.gsvg{width:86px;height:118px;color:var(--c);stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.gsvg text{fill:currentColor;stroke:none;font-family:"DM Mono";font-weight:500}
+.mol{flex:1;height:130px}
+.meta{background:rgba(11,20,40,.62);backdrop-filter:blur(4px);border:1px solid rgba(110,170,255,.2);border-top:3px solid var(--c);border-radius:12px;padding:13px 15px 16px;margin-top:-6px}
+.meta .nm{font-size:13px;font-weight:500;color:var(--ink);margin-bottom:3px;word-break:break-word}
+.meta .algo{font-size:9.5px;letter-spacing:0.08em;text-transform:uppercase;color:var(--c);margin-bottom:7px}
+.meta .desc{font-family:"Fraunces";font-style:italic;font-size:13.5px;line-height:1.3;color:var(--mut)}
+.count{position:absolute;top:6px;right:14px;font-size:11px;letter-spacing:0.2em;color:var(--mut)}
+/* title / fusion */
+.hero{width:min(560px,80vw);height:min(380px,46vh)}
+.big{font-family:"Fraunces";font-style:italic;font-weight:700;font-size:clamp(34px,6vw,92px);line-height:1.0;letter-spacing:-0.02em;text-align:center}
+.big .acc{color:var(--red)}.big .au{color:var(--gold)}
+.lead{font-family:"Fraunces";font-style:italic;font-size:clamp(16px,2.1vw,30px);color:#BFD0F2;max-width:1100px;text-align:center;margin-top:14px;line-height:1.3}
+.tiny{font-size:11px;letter-spacing:0.3em;text-transform:uppercase;color:var(--mut);margin-top:20px;text-align:center}
+#prog{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--cyan),var(--gold));width:0;z-index:30;transition:width .3s}
+.ctrls{position:fixed;bottom:14px;right:18px;display:flex;gap:8px;z-index:30}
+.ctrls button{pointer-events:auto;font-family:"DM Mono";font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:5px;padding:8px 12px;cursor:pointer}
+.ctrls button:hover{background:var(--cyan);border-color:var(--cyan);color:#08101f}
+.links{position:fixed;bottom:14px;left:18px;display:flex;gap:8px;z-index:30}
+.links a{pointer-events:auto;font-family:"DM Mono";font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--mut);text-decoration:none;border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:7px 11px}
+.links a:hover{color:var(--ink);border-color:var(--cyan)}.links a.cine{color:var(--gold);border-color:var(--gold)}
+#begin{position:fixed;inset:0;z-index:40;background:radial-gradient(circle at 50% 40%,#0E1C3C,#070C1A);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;text-align:center;padding:6vw}
+#begin .bt{font-family:"Fraunces";font-style:italic;font-weight:700;font-size:clamp(32px,5.4vw,72px);line-height:1.05}
+#begin .bs{font-family:"Fraunces";font-style:italic;font-size:clamp(16px,2.1vw,27px);color:#BFD0F2;margin:14px 0 32px;max-width:900px}
+#begin button{font-family:"DM Mono";font-size:14px;letter-spacing:0.2em;text-transform:uppercase;color:#08101f;background:var(--cyan);border:0;border-radius:40px;padding:16px 36px;cursor:pointer;box-shadow:0 10px 36px rgba(110,193,255,.4)}
+#begin .hint{font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--mut);margin-top:22px}
+@media(max-width:860px){.map .lab{display:none}.card{width:46%}.gsvg-wrap{flex:0 0 64px}.gsvg{width:64px}.mol{height:108px}.links{display:none}}
+</style></head>
+<body>
+<div id="bp"></div>
+<canvas id="gl"></canvas>
+<div id="prog"></div>
+<div class="app">
+  <div class="hdr"><div class="brand">BiRAGAS<span class="dot">.</span></div><div class="sub">The Fusion Engine · Engine → Moat · 3D Blueprint</div></div>
+  <div class="map" id="map"></div>
+  <div class="stage" id="stage"></div>
+</div>
+<div class="ctrls"><button id="narrate">🔊 Narrate</button><button id="prev">‹ Prev</button><button id="next">Next ›</button><button id="replay" style="display:none">↻ Replay</button></div>
+<audio id="vo" preload="auto"></audio>
+<div id="begin">
+  <div class="bt">The Fusion Engine<span style="color:var(--red)">.</span></div>
+  <div class="bs">BiRAGAS end to end — the causal engine and the eight moats that defend it. 31 narrated slides, each a live 3D model.</div>
+  <button id="beginBtn">▶ Enter the 3D blueprint</button>
+  <div class="hint">~6 minutes · narrated · 31 slides</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// ---------- SVG glyph helpers ----------
+const N=(x,y,r=5)=>`<circle cx="${x}" cy="${y}" r="${r}"/>`;
+const L=(x1,y1,x2,y2,e="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${e}/>`;
+function A(x1,y1,x2,y2,sh=9){const a=Math.atan2(y2-y1,x2-x1);const ex=x2-Math.cos(a)*sh,ey=y2-Math.sin(a)*sh;const h=7,s=0.5;
+  return `<line x1="${x1}" y1="${y1}" x2="${ex}" y2="${ey}"/><polyline points="${(ex-Math.cos(a-s)*h).toFixed(1)},${(ey-Math.sin(a-s)*h).toFixed(1)} ${ex.toFixed(1)},${ey.toFixed(1)} ${(ex-Math.cos(a+s)*h).toFixed(1)},${(ey-Math.sin(a+s)*h).toFixed(1)}"/>`;}
+const T=(x,y,s,fs=12)=>`<text x="${x}" y="${y}" font-size="${fs}" text-anchor="middle">${s}</text>`;
+const X=(x,y,c="var(--red)")=>`<g stroke="${c}"><line x1="${x-5}" y1="${y-5}" x2="${x+5}" y2="${y+5}"/><line x1="${x+5}" y1="${y-5}" x2="${x-5}" y2="${y+5}"/></g>`;
+const G={
+ dag:()=>N(22,58)+N(60,18)+N(98,58)+A(26,53,57,23)+A(64,23,95,53)+A(28,58,93,58),
+ mr:()=>N(16,44)+N(60,44)+N(104,44)+N(60,14)+A(22,44,53,44)+A(67,44,97,44)+L(60,19,60,38,'stroke-dasharray="3 3"')+L(64,18,98,38,'stroke-dasharray="3 3"')+T(16,64,'Z',11)+T(60,64,'X',11)+T(104,64,'Y',11)+T(60,10,'U',11),
+ hub:()=>{let s='';const P=[[60,12],[99,27],[99,53],[60,68],[21,53],[21,27]];P.forEach(p=>{s+=L(60,40,p[0],p[1])+N(p[0],p[1],4)});return s+N(60,40,7);},
+ gauge:()=>`<path d="M22,62 A38,38 0 0 1 98,62"/>`+L(60,62,82,34)+N(60,62,3)+L(30,57,33,53)+L(60,24,60,29)+L(90,57,87,53),
+ test:()=>A(18,42,80,42)+`<polyline points="86,42 94,52 108,28"/>`,
+ dir:()=>L(20,46,100,46,'opacity="0.35"')+A(20,30,100,30)+T(60,66,'A → B',12),
+ confound:()=>N(20,58)+N(100,58)+N(60,16)+A(56,21,26,52)+A(64,21,94,52)+A(27,58,93,58)+X(41,36),
+ cf:()=>N(64,42,6)+L(10,24,40,36,'opacity="0.5"')+L(10,60,40,48,'opacity="0.5"')+X(30,30)+X(30,54)+A(72,42,112,42)+T(64,70,'do(X)',12),
+ prop:()=>N(18,42)+N(48,42)+N(78,42)+N(106,42)+A(22,42,44,42)+A(52,42,74,42)+A(82,42,102,42)+`<path d="M14,30 A14,14 0 0 1 14,54" opacity="0.5"/><path d="M8,24 A22,22 0 0 1 8,60" opacity="0.3"/>`,
+ resist:()=>N(18,46)+N(60,46)+N(102,46)+A(23,46,54,46)+X(60,46)+`<path d="M22,40 Q60,8 98,40"/>`+A(90,22,98,40),
+ bypass:()=>N(60,40,6)+X(60,40)+`<path d="M22,48 Q60,82 98,48"/>`+A(90,40,98,48)+L(8,48,16,48),
+ rank:()=>L(14,66,110,66)+`<rect x="18" y="30" width="20" height="36"/><rect x="52" y="40" width="20" height="26"/><rect x="86" y="50" width="20" height="16"/>`+T(28,26,'1',11)+T(62,36,'2',11)+T(96,46,'3',11),
+ drug:()=>`<path d="M28,28 C28,62 92,62 92,28"/>`+N(60,44,8)+L(60,16,60,28,'opacity="0.5"'),
+ curve:()=>L(22,64,22,14)+L(22,64,110,64)+`<path d="M26,60 C52,60 60,22 104,20"/>`,
+ shield:()=>`<path d="M60,14 L96,26 V44 C96,62 60,70 60,70 C60,68 24,62 24,44 V26 Z"/>`+`<polyline points="48,42 57,52 74,30"/>`,
+ combo:()=>L(24,62,24,12)+L(24,62,110,62)+L(30,16,104,56,'stroke-dasharray="3 3" opacity="0.6"')+`<path d="M30,16 Q44,52 104,56"/>`+N(30,16,3)+N(104,56,3),
+ cohort:()=>N(22,40,9)+A(33,38,90,18)+A(34,40,90,40)+A(33,42,90,62)+N(96,18,5)+N(96,40,5)+N(96,62,5),
+ compare:()=>N(18,22)+N(18,52)+N(44,37)+L(18,22,44,37)+L(18,52,44,37)+N(78,22)+N(78,52)+N(104,37)+L(78,22,104,37)+L(78,52,104,37)+T(61,42,'≠',16),
+ motif:()=>N(26,18)+N(26,62)+N(98,40)+A(26,24,26,56)+A(31,21,93,37)+A(31,59,93,43)+T(16,18,'X',11)+T(16,64,'Y',11)+T(108,40,'Z',11),
+ inspect:()=>`<circle cx="50" cy="38" r="20"/>`+L(64,52,86,72)+L(42,34,58,34,'opacity="0.6"')+L(42,42,54,42,'opacity="0.6"'),
+ gap:()=>L(14,40,50,40)+L(52,40,72,40,'stroke-dasharray="2 5"')+L(74,40,110,40)+T(62,26,'?',14),
+ arbiter:()=>L(60,26,60,58)+`<polyline points="50,58 60,46 70,58"/>`+L(28,30,92,30)+L(60,26,60,30)+`<path d="M20,30 L36,30 L31,44 A6,6 0 0 0 25,44 Z" opacity="0.85"/>`+`<path d="M84,30 L100,30 L95,44 A6,6 0 0 0 89,44 Z" opacity="0.85"/>`,
+ dossier:()=>`<rect x="34" y="12" width="52" height="58" rx="3"/>`+L(42,26,78,26,'opacity="0.7"')+L(42,34,78,34,'opacity="0.7"')+L(42,42,70,42,'opacity="0.7"')+`<polyline points="44,56 50,63 64,48"/>`,
+};
+function glyph2d(k){const mp={score:'gauge',ffl:'motif'};const kk=mp[k]||k;return `<svg class="gsvg" viewBox="0 0 120 80">${(G[kk]||G.dag)()}</svg>`;}
+// ════════ shared 3D resources (Atlas-III-3D aesthetic) ════════
+const cv=document.getElementById("gl");
+const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:"high-performance"});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(innerWidth,innerHeight);
+renderer.autoClear=false;
+renderer.setClearColor(0x000000,0);
+renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.2;
+addEventListener("resize",()=>renderer.setSize(innerWidth,innerHeight));
+const camera=new THREE.PerspectiveCamera(45,1,0.1,100); camera.position.set(0,0,5.4);
+const sphereGeo=new THREE.SphereGeometry(1,22,22);
+function glowTexture(){const c=document.createElement("canvas");c.width=64;c.height=64;const x=c.getContext("2d");const g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,"rgba(255,255,255,0.85)");g.addColorStop(0.3,"rgba(255,255,255,0.25)");g.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c);}
+const GLOW=glowTexture();
+function lightRig(sc){sc.add(new THREE.AmbientLight(0x33446a,0.7));
+ const d=new THREE.DirectionalLight(0xffffff,1.4);d.position.set(3,5,4);sc.add(d);
+ const p1=new THREE.PointLight(0x00d4ff,0.55,40);p1.position.set(-4,2,4);sc.add(p1);
+ const p2=new THREE.PointLight(0xa855f7,0.45,40);p2.position.set(4,-2,-3);sc.add(p2);}
+function buildScene(nodes,edges,hex){
+  const sc=new THREE.Scene(); lightRig(sc);
+  const group=new THREE.Group(); sc.add(group);
+  const base=new THREE.Color(hex), red=new THREE.Color(0xE63946);
+  nodes.forEach(n=>{
+    const col=n[3]==='r'?red:base;
+    const s=(n[4]||1)*0.40;
+    const mat=new THREE.MeshPhysicalMaterial({color:col,metalness:0.15,roughness:0.28,clearcoat:0.4,clearcoatRoughness:0.4,emissive:col.clone().multiplyScalar(0.35),emissiveIntensity:0.6});
+    const m=new THREE.Mesh(sphereGeo,mat); m.position.set(n[0],n[1],n[2]); m.scale.set(s,s,s); group.add(m);
+    const spr=new THREE.Sprite(new THREE.SpriteMaterial({map:GLOW,color:col,blending:THREE.AdditiveBlending,transparent:true,opacity:0.55,depthWrite:false}));
+    spr.position.copy(m.position); spr.scale.set(s*4.2,s*4.2,1); group.add(spr);
+  });
+  if(edges&&edges.length){const ep=[],ec=[];edges.forEach(([a,b])=>{const na=nodes[a],nb=nodes[b];ep.push(na[0],na[1],na[2],nb[0],nb[1],nb[2]);for(let k=0;k<2;k++)ec.push(base.r,base.g,base.b,0.6);});
+   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(ep,3));g.setAttribute('color',new THREE.Float32BufferAttribute(ec,4));
+   group.add(new THREE.LineSegments(g,new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:0.6})));
+   group.add(new THREE.LineSegments(g.clone(),new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:0.16,blending:THREE.AdditiveBlending,depthWrite:false})));}
+  return {scene:sc,group,phase:Math.random()*6.28,spin:0.45+Math.random()*0.2};
+}
+// ════════ molecular MOTIFS (one algorithmic structure per module) ════════
+function ring(n,r,y,z){const a=[];for(let i=0;i<n;i++){const t=i/n*Math.PI*2;a.push([Math.cos(t)*r,(y||0),Math.sin(t)*r*(z||1)]);}return a;}
+const M={
+ dag:{n:[[-1.5,-0.9,0],[0,1.3,.3],[1.5,-0.9,-.2]],e:[[0,1],[1,2],[0,2]]},
+ mr:{n:[[-2,0,0],[0,0,.2],[2,0,0],[0,1.5,-.3,'',0.9]],e:[[0,1],[1,2],[3,1],[3,2]]},
+ hub:{n:[[0,0,0,'',1.3],[1.7,.3,0],[ .9,1.4,.4],[-.9,1.3,-.3],[-1.7,-.2,.5],[-.6,-1.4,-.4],[1.1,-1.2,.3]],e:[[0,1],[0,2],[0,3],[0,4],[0,5],[0,6]]},
+ score:{n:[[-1.6,-1,0,'',.7],[-.5,-.2,.2,'',.85],[.6,.6,-.1],[1.6,1.2,0,'',1.15]],e:[[0,1],[1,2],[2,3]]},
+ test:{n:[[-1.4,0,0],[1.2,0,0],[.2,1.2,.3,'',.8]],e:[[0,1],[1,2]]},
+ dir:{n:[[-1.6,0,0],[0,.1,0],[1.6,0,0]],e:[[0,1],[1,2]]},
+ confound:{n:[[-1.4,-.8,0],[1.4,-.8,0],[0,1.4,0,'r']],e:[[2,0],[2,1],[0,1]]},
+ cf:{n:[[0,0,0,'',1.2],[-1.7,.7,0,'r',.8],[-1.7,-.7,0,'r',.8],[1.7,0,0]],e:[[1,0],[2,0],[0,3]]},
+ prop:{n:[[-1.8,-.4,0],[-.9,.3,.3],[0,.5,0],[.9,.2,-.3],[1.8,-.3,0]],e:[[0,1],[1,2],[2,3],[3,4]]},
+ resist:{n:[[-1.7,0,0],[0,0,0,'r',1.1],[1.7,0,0],[0,1.4,.2,'',.85]],e:[[0,1],[1,2],[0,3],[3,2]]},
+ bypass:{n:[[0,0,0,'r',1.1],[-1.3,.9,0],[0,1.5,.3],[1.3,.9,0]],e:[[1,2],[2,3],[1,0],[3,0]]},
+ rank:{n:[[-1.4,.9,0,'',1.15],[0,.1,0,'',.9],[1.4,-.7,0,'',.7]],e:[[0,1],[1,2]]},
+ drug:{n:[].concat(ring(5,1.4),[[0,0,0,'',.8]]),e:[[0,1],[1,2],[2,3],[3,4],[4,0],[5,0],[5,2]]},
+ curve:{n:[[-1.7,-1,0],[-.9,-.7,.2],[0,0,0],[.9,.7,-.2],[1.7,1,0]],e:[[0,1],[1,2],[2,3],[3,4]]},
+ shield:{n:[[0,0,.2,'',1.0]].concat(ring(5,1.5)),e:[[0,1],[0,2],[0,3],[0,4],[0,5]]},
+ combo:{n:[[-1.6,.6,0],[-1.6,-.6,0],[1.6,.6,0],[1.6,-.6,0],[0,0,.3,'',1.1]],e:[[0,4],[1,4],[2,4],[3,4]]},
+ cohort:{n:[[-1.7,0,0,'',1.2],[1.3,1.1,0],[1.7,0,0],[1.3,-1.1,0]],e:[[0,1],[0,2],[0,3]]},
+ compare:{n:[[-1.9,.6,0],[-1.9,-.6,0],[-.9,0,.2],[.9,0,-.2],[1.9,.6,0],[1.9,-.6,0]],e:[[0,2],[1,2],[3,4],[3,5]]},
+ ffl:{n:[[-1.3,1.2,0],[-1.3,-1.2,0],[1.6,0,0]],e:[[0,1],[0,2],[1,2]]},
+ inspect:{n:ring(6,1.1,0).concat([[1.3,-1.3,0,'',.7],[1.8,-1.8,0,'',.6]]),e:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[6,7]]},
+ gap:{n:[[-1.8,0,0],[-.9,0,.2],[.9,0,-.2,'r',.7],[1.8,0,0]],e:[[0,1],[2,3]]},
+ arbiter:{n:[[0,-.6,0,'',1.0],[-1.6,.5,0],[1.6,.5,0],[-1.6,-.6,0,'',.8],[1.6,-.6,0,'',.8]],e:[[0,1],[0,2],[1,3],[2,4]]},
+ dossier:{n:[[0,1.3,0,'',.95],[0,.45,.1],[0,-.45,-.1],[0,-1.3,0],[1.1,-1.3,0,'',.7]],e:[[0,1],[1,2],[2,3],[3,4]]},
+};
+function makeHero(){
+  const cols=[0xE63946,0xD4A017,0x4C8DFF,0x19C3B2,0xA78BFA,0x46D17F,0xFF8A4C];
+  const nodes=[],edges=[];const centers=[];
+  for(let c=0;c<5;c++){const a=c/5*6.28+0.3;centers.push([Math.cos(a)*1.6,(Math.random()-.5)*1.6,Math.sin(a)*1.6]);}
+  for(let i=0;i<46;i++){const c=centers[i%5];nodes.push([c[0]+(Math.random()-.5)*1.8,c[1]+(Math.random()-.5)*1.6,c[2]+(Math.random()-.5)*1.8]);}
+  for(let i=0;i<70;i++){const a=(Math.random()*46)|0,b=(Math.random()*46)|0;if(a!==b){const dx=nodes[a][0]-nodes[b][0],dy=nodes[a][1]-nodes[b][1],dz=nodes[a][2]-nodes[b][2];if(dx*dx+dy*dy+dz*dz<2.6)edges.push([a,b]);}}
+  // multi-color: build manually (buildScene uses single hex) → tint per node via groups of colors
+  const sc=new THREE.Scene();lightRig(sc);const group=new THREE.Group();sc.add(group);
+  nodes.forEach((n,i)=>{const col=new THREE.Color(cols[i%cols.length]);const s=(0.5+Math.random()*0.5)*0.34;
+    const m=new THREE.Mesh(sphereGeo,new THREE.MeshPhysicalMaterial({color:col,metalness:0.15,roughness:0.28,clearcoat:0.4,emissive:col.clone().multiplyScalar(0.35),emissiveIntensity:0.6}));
+    m.position.set(n[0],n[1]*0.8,n[2]);m.scale.set(s,s,s);group.add(m);
+    const spr=new THREE.Sprite(new THREE.SpriteMaterial({map:GLOW,color:col,blending:THREE.AdditiveBlending,transparent:true,opacity:0.4,depthWrite:false}));spr.position.copy(m.position);spr.scale.set(s*4,s*4,1);group.add(spr);});
+  const ep=[],ec=[];edges.forEach(([a,b])=>{ep.push(nodes[a][0],nodes[a][1]*0.8,nodes[a][2],nodes[b][0],nodes[b][1]*0.8,nodes[b][2]);for(let k=0;k<2;k++)ec.push(.6,.7,.9,0.4);});
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(ep,3));g.setAttribute('color',new THREE.Float32BufferAttribute(ec,4));
+  group.add(new THREE.LineSegments(g,new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:0.5})));
+  return {scene:sc,group,phase:0,spin:0.3};
+}
+
+const CH=[{"short": "Overview", "color": "#19C3B2", "num": 1688498}, {"short": "Engine", "color": "#4C8DFF", "num": 5017087}, {"short": "Grounding", "color": "#D4A017", "num": 13934615}, {"short": "Pillars", "color": "#6EC1FF", "num": 7258623}, {"short": "Moats", "color": "#E63946", "num": 15087942}, {"short": "Proof", "color": "#46D17F", "num": 4641151}, {"short": "Verdict", "color": "#A78BFA", "num": 10980346}];
+const SCENES=[{"ch": 0, "kind": "hero", "big": "<span class=\"ph-eyebrow\" style=\"display:block;margin-bottom:10px;font-size:clamp(26px,3.6vw,48px);letter-spacing:0.16em;font-weight:700\">BiRAGAS</span>The Fusion<br><span class=\"acc\">Engine</span>", "lead": "How the BiRAGAS causal engine works \u2014 and why it becomes a moat competitors cannot copy."}, {"ch": 0, "kind": "cards", "eyebrow": "Foundation", "title": "The four-layer causal model", "sum": "All inference is constrained to a fixed topology \u2014 the central epistemic commitment.", "cards": [["Layer 0 \u00b7 SNPs", "dag", "Genetic anchors", "Fixed biological inputs."], ["Layer 1 \u00b7 Expression", "hub", "Regulatory networks", "The gene-expression layer."], ["Layer 2 \u00b7 Pathways", "prop", "Molecular systems", "Pathways & cell programs."], ["Layer 3 \u00b7 Disease", "cohort", "Cohort selector", "A label \u2014 never a model input."]]}, {"ch": 0, "kind": "cards", "eyebrow": "Mathematics", "title": "The five-stage causal pipeline", "sum": "~20,000 genes reduced to fewer than 10 causal biomarkers.", "cards": [["PC algorithm", "dag", "Structure learning", "Builds the causal skeleton."], ["Granger", "curve", "Temporal", "Adds time-ordered direction."], ["Mendelian rand.", "mr", "Genetic instrument", "Anchors causal direction."], ["do-calculus", "cf", "Intervention", "Simulates do(X)."], ["Bradford-Hill \u2192 CCS", "score", "8-criteria score", "Yields the confidence score."]]}, {"ch": 1, "kind": "cards", "eyebrow": "Phase 1 \u00b7 Foundation", "title": "Causality foundation", "sum": "Nine evidence streams fuse into one anchored causal graph.", "cards": [["DAGBuilder", "dag", "9-stream consensus", "Fuses streams into one DAG."], ["MRValidator", "mr", "Mendelian randomization", "Genetic instrument per edge."]]}, {"ch": 1, "kind": "cards", "eyebrow": "Phase 2 \u00b7 Importance", "title": "Network importance", "sum": "Every gene ranked and given its first weight.", "cards": [["CentralityCalculator", "hub", "Network centrality", "Ranks drivers & effectors."], ["TargetScorer", "score", "Composite scoring", "First target weights."]]}, {"ch": 1, "kind": "cards", "eyebrow": "Phase 3 \u00b7 Calculus", "title": "Causal calculus", "sum": "Five linked engines turn correlation into proven causation.", "cards": [["CausalityTester", "test", "Conditional independence", "Is the edge causal?"], ["DirectionalityTester", "dir", "5-method direction", "Which way the arrow points."], ["ConfoundingChecker", "confound", "Backdoor criterion", "Blocks confounders."], ["CounterfactualSimulator", "cf", "do-calculus", "Simulates interventions."], ["DAGPropagationEngine", "prop", "Effect propagation", "Spreads effects on the graph."]]}, {"ch": 1, "kind": "cards", "eyebrow": "Phase 4 \u00b7 Perturbation", "title": "Perturbation & resistance", "sum": "CRISPR-grounded escape-route mapping before ranking.", "cards": [["ResistanceIdentifier", "resist", "CRISPR-grounded", "Maps resistance routes."], ["CompensationAnalyzer", "bypass", "Pathway bypass", "Finds compensating routes."]]}, {"ch": 1, "kind": "cards", "eyebrow": "Phase 5 \u00b7 Pharma", "title": "Pharma intervention", "sum": "Ranked, drugged, predicted, safety-gated, combined.", "cards": [["TargetRanker", "rank", "Causal ranking", "Final target order."], ["DruggabilityScorer", "drug", "Ligandability", "How druggable a target is."], ["EfficacyPredictor", "curve", "Dose-response", "Predicts efficacy."], ["SafetyAssessor", "shield", "Essentiality gate", "Safety vs essential genes."], ["CombinationAnalyzer", "combo", "Synergy", "Tests combinations."]]}, {"ch": 1, "kind": "cards", "eyebrow": "Phase 6 \u00b7 Stratify", "title": "Stratification & comparison", "sum": "Per-patient graphs, cross-cohort diffs, conserved motifs.", "cards": [["CohortStratifier", "cohort", "N=1 graphs", "Patient subgroups."], ["DAGComparator", "compare", "Graph diff", "Compares cohorts."], ["ConservedMotifs", "ffl", "Network motifs", "Conserved causal motifs."]]}, {"ch": 1, "kind": "cards", "eyebrow": "Phase 7 \u00b7 Output", "title": "Inspection & output", "sum": "Audited, arbitrated, emitted as a validated dossier.", "cards": [["EvidenceInspector", "inspect", "Audit", "Inspects each claim."], ["GapAnalyzer", "gap", "Coverage", "Flags missing evidence."], ["LLMArbitrator", "arbiter", "Arbitration", "Resolves disagreements."], ["ResponseFormatter", "dossier", "Output", "FDA-aligned dossier."]]}, {"ch": 2, "kind": "cards", "eyebrow": "Grounding", "title": "The CRISPR engine", "sum": "88.9 billion perturbation predictions, woven into every phase.", "cards": [["88.9B combinations", "combo", "Perturbation substrate", "Genome-scale CRISPR."], ["MegaScale O(1)", "prop", "Influence matrix", "22.2B pairs in ~1s."], ["Guide design", "test", "421,718 configs", "PAM scan + scoring."], ["Closed-loop", "test", "Amplicon bridge", "Computational \u2192 experimental."]]}, {"ch": 2, "kind": "cards", "eyebrow": "Grounding", "title": "The hallucination shield", "sum": "It refuses to make things up.", "cards": [["7-category taxonomy", "shield", "Detection", "Blocks unsupported claims."], ["Bio-RAG 8.6M", "hub", "Vector grounding", "Every claim grounded."], ["CCC Bayesian", "score", "AUROC 0.947 \u00b7 ECE 0.012", "Calibrated confidence."]]}, {"ch": 2, "kind": "cards", "eyebrow": "Grounding", "title": "Scale & deployment", "sum": "Production scale, not a prototype.", "cards": [["837 modules", "hub", "Modular surface", "4 modalities."], ["Harmonizer v6", "prop", "Multi-omics", "8 formats \u00b7 batch correct."], ["~410K LOC \u00b7 772 tests", "test", "Production scale", "6 codebases."]]}, {"ch": 2, "kind": "hero", "big": "Methods are copyable.<br><span class=\"acc\">Moats are not.</span>", "lead": "From how it works \u2014 to why it wins."}, {"ch": 3, "kind": "cards", "eyebrow": "Pillars", "title": "The five technical pillars", "sum": "The foundations every claim rests on.", "cards": [["Causal-first", "dag", "4-layer framework", "Labels are cohort selectors."], ["Multi-evidence", "mr", "9-stream DAG", "5 MR \u00b7 do-calculus \u00b7 Granger."], ["Perturbation grounding", "combo", "88.9B CRISPR", "Evidence in all 7 phases."], ["Hallucination shield", "shield", "7-category \u00b7 0.65 gate", "8.6M Bio-RAG."], ["Enterprise-ready", "dossier", "Confidential AI + FDA", "HIPAA \u00b7 SOC 2 \u00b7 Part 11."]]}, {"ch": 4, "kind": "cards", "eyebrow": "Moat 1", "title": "Cause, not correlation", "sum": "The scientific core \u2014 hardest to replicate.", "cards": [["Label-independent", "dag", "Causal inference", "Determines what causes disease."], ["The contrast", "compare", "vs the field", "Other AI stops at the pattern."]]}, {"ch": 4, "kind": "cards", "eyebrow": "Moat 2", "title": "Perturbation grounding", "sum": "Evidence, not just text.", "cards": [["88.9B CRISPR", "combo", "Perturbation evidence", "Predictions checked vs real edits."], ["MegaScale", "prop", "O(1) influence", "Constant-time at genome scale."]]}, {"ch": 4, "kind": "cards", "eyebrow": "Moat 3", "title": "Hallucination shield", "sum": "Calibrated trust.", "cards": [["Shielded", "shield", "Scored or blocked", "Correlation\u2192plausible\u2192causal."], ["Bio-RAG", "hub", "8.6M vectors", "Traceable to evidence."]]}, {"ch": 4, "kind": "cards", "eyebrow": "Moat 4", "title": "Quantified confidence", "sum": "Knows \u2014 and won't exceed \u2014 its certainty.", "cards": [["CCS / PSI", "score", "FDA-grade tiers", "Confidence per claim."], ["Down to N=1", "cohort", "Patient specificity", "Population \u2192 single patient."]]}, {"ch": 4, "kind": "cards", "eyebrow": "Moat 5", "title": "Confidential AI", "sum": "Adoptable by large pharma.", "cards": [["7-layer isolation", "cohort", "CMEK / BYOK \u00b7 TEE", "Data never mixes."], ["Kill-switch", "shield", "Proven live", "Revoke key \u2192 data dark."]]}, {"ch": 4, "kind": "cards", "eyebrow": "Moat 6", "title": "Regulatory readiness", "sum": "Built for the FDA from day one.", "cards": [["FDA-aligned output", "dossier", "BQP \u00b7 CDx", "21 CFR 809.40."], ["Part 11 mode", "inspect", "Audit trail", "21 CFR Part 11."]]}, {"ch": 4, "kind": "cards", "eyebrow": "Moat 7", "title": "IP depth", "sum": "Costly to clone as a whole.", "cards": [["75 innovations", "rank", "IP portfolio", "16 categories."], ["14 families", "dossier", "Patent depth", "+ trade-secret layer."]]}, {"ch": 4, "kind": "cards", "eyebrow": "Moat 8", "title": "Execution", "sum": "Built, deployed, validated.", "cards": [["Not slideware", "test", "Execution lead", "The hardest gap to close."], ["Validated", "curve", "Many diseases", "Reproducible + tested."]]}, {"ch": 4, "kind": "cards", "eyebrow": "Compounding", "title": "Why the moats compound", "sum": "Reinforcing, not additive.", "cards": [["Data flywheel", "hub", "Federated, private", "Substrate improves; data siloed."], ["Regulatory accretion", "dossier", "Switching costs", "Know-how compounds."], ["Enterprise lock-in", "cohort", "Silo + keys", "Replacement is costly."], ["IP breadth", "rank", "Whole-system clone", "Raises cost to copy."]]}, {"ch": 4, "kind": "cards", "eyebrow": "vs Field", "title": "Uniqueness vs the field", "sum": "Where BiRAGAS leads the disclosed competitors.", "cards": [["Causal layer", "score", "BiRAGAS wins", "CCS+PSI vs no metric."], ["Perturbation data", "combo", "BiRAGAS wins", "88.9B vs none disclosed."], ["Regulatory", "dossier", "BiRAGAS wins", "FDA vs none disclosed."], ["Proof of build", "test", "BiRAGAS wins", "Deployed vs funding headlines."]]}, {"ch": 5, "kind": "cards", "eyebrow": "Proof I", "title": "Live AWS platform", "sum": "Built and proven, not promised.", "cards": [["10 Terraform stacks", "test", "Codified platform", "us-west-2."], ["Per-tenant CMEK", "shield", "Kill-switch proven", "Live command."], ["Config \u00b7 SecHub \u00b7 GuardDuty", "inspect", "Monitoring", "18 rules \u00b7 FSBP \u00b7 CIS."]]}, {"ch": 5, "kind": "cards", "eyebrow": "Proof II", "title": "Drug Agent validated", "sum": "Across many diseases, with hard no-regression rules.", "cards": [["Many diseases", "curve", "No-regression rule", "Breast \u00b7 CML \u00b7 lupus \u00b7 more."], ["1M+ docs \u00b7 8M+ KG", "hub", "Evidence base", "Curated sources."], ["61% faster \u00b7 20\u00d7", "rank", "Performance", "156 passing tests."]]}, {"ch": 5, "kind": "cards", "eyebrow": "Proof III", "title": "Reproducible & frontier", "sum": "Trustworthy and already advancing.", "cards": [["Byte-identical", "compare", "Reproducible", "Same patient \u2192 same answer."], ["N=1 do-calculus", "cf", "Frontier shipping", "Patient Phase-4 live."], ["Feature-flagged", "dir", "Safe rollout", "30/30 regression."]]}, {"ch": 6, "kind": "cards", "eyebrow": "Honest read", "title": "What could erode the moat", "sum": "Stated plainly.", "cards": [["Competitor risk", "confound", "Causal module", "Threat rises if shipped."], ["Data is a lead", "gap", "Not a monopoly", "Needs continued investment."], ["Isolation cost", "cohort", "$0.5\u20132K/mo/tenant", "Negligible at pharma ACV."]]}, {"ch": 6, "kind": "hero", "big": "<span class=\"au\">Defensible.</span>", "lead": ""}, {"ch": 6, "kind": "hero", "big": "The Combination<span style=\"color:var(--red)\">.</span>", "lead": "Causality + perturbation grounding + calibrated trust + confidential delivery + regulatory readiness + IP depth + proven execution \u2014 compounding through a privacy-preserving data flywheel."}];
+const DURS=[9.43, 18.58, 22.46, 11.42, 11.04, 16.2, 12.7, 11.69, 9.34, 11.93, 13.42, 13.73, 12.17, 9.26, 11.23, 10.63, 11.35, 10.39, 12.55, 11.93, 12.94, 7.87, 9.07, 15.55, 13.75, 12.62, 13.73, 8.64, 15.98, 6.0, 14.06];
+
+
+// ===== build chapters map =====
+const mapEl=document.getElementById("map");
+mapEl.innerHTML=CH.map((c,i)=>`<div class="nd" id="mn${i}" style="--c:${c.color}"><div class="chip">${c.short}</div></div>`+(i<CH.length-1?'<span class="sep">→</span>':'')).join("");
+function setMap(ci){CH.forEach((c,i)=>document.getElementById("mn"+i).classList.toggle("on",i===ci));}
+// ===== build scenes + 3D =====
+const S3D={}; const stage=document.getElementById("stage"); const SC=[];
+SCENES.forEach((sc,i)=>{
+  const col=CH[sc.ch].color, num=CH[sc.ch].num;
+  if(sc.kind==="hero"){
+    SC.push({ch:sc.ch,html:`<div class="scene" style="--c:${col}"><div class="mol hero" data-key="__hero"></div><div class="big">${sc.big}</div>`+(sc.lead?`<div class="lead">${sc.lead}</div>`:``)+`</div>`});
+  }else{
+    const cards=sc.cards.map((m,j)=>{const key=`k${i}_${j}`;const mo=M[m[1]]||M.dag;S3D[key]=buildScene(mo.n,mo.e,num);
+      return `<div class="card" style="--c:${col}"><div class="symrow"><div class="gsvg-wrap">${glyph2d(m[1])}</div><div class="mol" data-key="${key}"></div></div><div class="meta"><div class="nm">${m[0]}</div><div class="algo">${m[2]}</div><div class="desc">${m[3]}</div></div></div>`;}).join("");
+    SC.push({ch:sc.ch,html:`<div class="scene" style="--c:${col}"><div class="count">${i} / ${SCENES.length-1}</div><div class="ph-eyebrow">${sc.eyebrow}</div><div class="ph-title">${sc.title}</div><div class="ph-sum">${sc.sum}</div><div class="cards">${cards}</div></div>`});
+  }
+});
+S3D["__hero"]=makeHero();
+stage.innerHTML=SC.map(s=>s.html).join("");
+const sceneEls=[...stage.querySelectorAll(".scene")]; const N_SC=SC.length;
+// ===== render loop =====
+let t0=performance.now();
+function frame(){const t=(performance.now()-t0)/1000;renderer.setScissorTest(false);renderer.clear();renderer.setScissorTest(true);
+  const active=document.querySelector(".scene.active");
+  if(active){active.querySelectorAll(".mol").forEach(el=>{const r=el.getBoundingClientRect();if(r.width<4||r.height<4||r.bottom<0||r.top>innerHeight)return;
+    const S=S3D[el.dataset.key];if(!S)return;const y=innerHeight-r.bottom;
+    renderer.setViewport(r.left,y,r.width,r.height);renderer.setScissor(r.left,y,r.width,r.height);
+    camera.aspect=r.width/r.height;camera.updateProjectionMatrix();
+    S.group.rotation.y=t*S.spin+S.phase;S.group.rotation.x=0.16*Math.sin(t*0.4+S.phase);renderer.render(S.scene,camera);});}
+  requestAnimationFrame(frame);}
+frame();
+// ===== controller =====
+const vo=document.getElementById("vo");let cur=-1,timer=null,audioOn=true;
+const prog=document.getElementById("prog"),nb=document.getElementById("narrate"),replay=document.getElementById("replay");
+function go(i){clearTimeout(timer);if(i>=N_SC){finish();return;}if(i<0)i=0;
+ sceneEls.forEach(s=>s.classList.remove("active"));sceneEls[i].classList.add("active");
+ cur=i;setMap(SC[i].ch);prog.style.width=((i+1)/N_SC*100)+"%";
+ vo.pause();if(audioOn){vo.src="audio/s"+String(i).padStart(2,"0")+".mp3";try{vo.currentTime=0;vo.play().catch(()=>{});}catch(e){}}
+ const dur=((DURS[i]||6)*1000)+700;timer=setTimeout(()=>go(i+1),dur);}
+function finish(){clearTimeout(timer);sceneEls.forEach(s=>s.classList.remove("active"));sceneEls[N_SC-1].classList.add("active");setMap(CH.length-1);prog.style.width="100%";replay.style.display="inline-block";}
+function start(){document.getElementById("begin").style.display="none";replay.style.display="none";go(0);}
+document.getElementById("beginBtn").addEventListener("click",e=>{e.stopPropagation();start();});
+document.getElementById("begin").addEventListener("click",start);
+document.getElementById("next").onclick=()=>go(cur+1);
+document.getElementById("prev").onclick=()=>go(Math.max(0,cur-1));
+replay.onclick=start;
+nb.onclick=()=>{audioOn=!audioOn;nb.textContent=audioOn?"🔊 Narrate":"🔇 Muted";if(!audioOn)vo.pause();else if(cur>=0){vo.src="audio/s"+String(cur).padStart(2,"0")+".mp3";vo.play().catch(()=>{});}};
+addEventListener("keydown",e=>{if(cur<0)return;if(e.key==="ArrowRight"||e.key===" ")go(cur+1);else if(e.key==="ArrowLeft")go(cur-1);});
+
+</script>
+</body></html>
